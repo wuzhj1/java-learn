@@ -1,0 +1,46 @@
+# ---------- IntelliJ IDEA / JetBrains ----------
+.idea/
+*.iml
+*.ipr
+*.iws
+.idea_modules/
+
+# ---------- Java 编译产物 ----------
+out/
+*.class
+*.jar
+*.war
+*.ear
+target/
+build/
+bin/
+
+# ---------- JVM 诊断文件（体积大，不入库） ----------
+*.hprof
+*.jfr
+*.jmap
+*.dump
+hs_err_pid*.log
+replay_pid*.log
+
+# ---------- 日志与临时文件 ----------
+logs/
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# ---------- Maven / Gradle ----------
+.gradle/
+.mvn/timing.properties
+
+# ---------- 操作系统 ----------
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ---------- 其它 IDE ----------
+.vscode/
+*.code-workspace
