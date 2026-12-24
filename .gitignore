@@ -44,3 +44,20 @@ Desktop.ini
 # ---------- 其它 IDE ----------
 .vscode/
 *.code-workspace
+
+# ---------- AI：密钥、模型权重、向量产物（绝不入库） ----------
+.env
+*.env
+secrets/
+*.pt
+*.pth
+*.onnx
+*.gguf
+*.safetensors
+*.tflite
+vector/
+vectors/
+embeddings/
+datasets/
+models/
+checkpoints/
