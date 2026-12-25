@@ -13,7 +13,7 @@
 | 3 | `redis-lab` | 🟢 | 底座 | Redis 基础 | ✅ 已有 |
 | 4 | `kafka-lab` | 🟢 | 底座 | Kafka 基础 | ✅ 已有 |
 | 5 | `rabbitmq-lab` | 🟢 | 底座 | RabbitMQ 基础 | ✅ 已有 |
-| 6 | `java-core-lab` | 🟢 | 底座 | JUC 并发、IO/NIO、集合/反射/代理、JDK 新特性 | [ ] |
+| 6 | `java-core-lab` | 🟢 | 底座 | JUC 并发、IO/NIO、集合/反射/代理、JDK 新特性 | ✅ 已有 |
 | 7 | `spring-lab` | 🟢 | 框架 | Spring Core/Boot/MVC/事务/MyBatis | [ ] |
 | 8 | `db-lab` | 🟢 | 底座 | 索引/EXPLAIN/MVCC/锁/分库分表/Seata | [ ] |
 | 9 | `redis-advance-lab` | 🟡 | 底座 | 缓存三大问题/分布式锁/一致性/集群 | [ ] |

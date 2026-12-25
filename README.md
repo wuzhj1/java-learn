@@ -15,7 +15,7 @@ Java 后端 + AI 应用工程学习仓库。
 | `redis-lab` | Redis 基础 | [redis-learning-guide.md](redis-lab/docs/redis-learning-guide.md) | ✅ |
 | `kafka-lab` | Kafka 基础 | [kafka-learning-guide.md](kafka-lab/docs/kafka-learning-guide.md) | ✅ |
 | `rabbitmq-lab` | RabbitMQ 基础 | — | ✅ |
-| `java-core-lab` | JUC 并发/IO/NIO/集合/反射/代理 | — | [ ] |
+| `java-core-lab` | JUC 并发/IO/NIO/集合/反射/代理 | [java-core-learning-guide.md](java-core-lab/docs/java-core-learning-guide.md) | ✅ |
 | `spring-lab` | Spring Core/Boot/MVC/事务/MyBatis | — | [ ] |
 | `db-lab` | 索引/EXPLAIN/MVCC/锁/分库分表/Seata | — | [ ] |
 | `redis-advance-lab` | 缓存三大问题/分布式锁/一致性 | — | [ ] |
