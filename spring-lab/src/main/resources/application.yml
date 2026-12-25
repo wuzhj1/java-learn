@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: spring-lab
+  datasource:
+    url: jdbc:h2:mem:springlab;DB_CLOSE_DELAY=-1;MODE=MySQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+
+# BootLab @ConfigurationProperties(prefix="app") 绑定目标
+app:
+  profile: default-profile
+  max-connections: 20
+  server:
+    timeout: 5000
+  feature-enabled: false
+
+# BootLab 配置优先级演示（yml 最低；环境变量 LAB_DEMO 其次；命令行 --lab.demo 最高）
+lab:
+  demo: from-yml
+
+mybatis:
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: true
+    local-cache-scope: SESSION
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.example.springlab.domain
+
+server:
+  port: 18080
+
+logging:
+  level:
+    com.example.springlab: info

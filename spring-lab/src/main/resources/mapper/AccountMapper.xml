@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.springlab.mapper.AccountMapper">
+
+    <!-- 二级缓存：一行启用；type 默认 PERPETUAL(PerpetualCache)，
+         eviction=LRU、flushInterval 未设（只按增删改刷）、size=1024、readOnly=false -->
+    <cache eviction="LRU" size="1024" readOnly="false"/>
+
+    <resultMap id="accountMap" type="com.example.springlab.domain.Account">
+        <id property="id" column="id"/>
+        <result property="name" column="name"/>
+        <result property="balance" column="balance"/>
+        <result property="deleted" column="deleted"/>
+        <result property="createTime" column="create_time"/>
+    </resultMap>
+
+    <sql id="cols">
+        id, name, balance, deleted, create_time
+    </sql>
+
+    <select id="findAll" resultMap="accountMap">
+        SELECT <include refid="cols"/> FROM account WHERE deleted = 0
+    </select>
+
+    <select id="findById" resultType="com.example.springlab.domain.Account">
+        SELECT <include refid="cols"/> FROM account WHERE id = #{id}
+    </select>
+
+    <select id="findByName" resultType="com.example.springlab.domain.Account">
+        SELECT <include refid="cols"/> FROM account WHERE name = #{name}
+    </select>
+
+    <!-- ${} 直接拼接：' OR 1=1 会改变 SQL 语义（注入），仅演示 -->
+    <select id="findByNameLikeInject" resultType="com.example.springlab.domain.Account">
+        SELECT <include refid="cols"/> FROM account WHERE name LIKE '%${name}%'
+    </select>
+
+    <select id="search" resultType="com.example.springlab.domain.Account">
+        SELECT <include refid="cols"/> FROM account
+        <where>
+            <if test="name != null and name != ''">
+                AND name = #{name}
+            </if>
+            <if test="minBalance != null">
+                AND balance &gt;= #{minBalance}
+            </if>
+        </where>
+        ORDER BY id
+    </select>
+
+    <select id="searchByOrder" resultType="com.example.springlab.domain.Account">
+        SELECT <include refid="cols"/> FROM account
+        <choose>
+            <when test="order == 'byIdDesc'">ORDER BY id DESC</when>
+            <when test="order == 'byBalance'">ORDER BY balance DESC</when>
+            <otherwise>ORDER BY id</otherwise>
+        </choose>
+    </select>
+
+    <select id="findByIds" resultType="com.example.springlab.domain.Account">
+        SELECT <include refid="cols"/> FROM account
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        ORDER BY id
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO account (name, balance, deleted, create_time)
+        VALUES (#{name}, #{balance}, 0, CURRENT_TIMESTAMP)
+    </insert>
+
+    <insert id="insertBatch">
+        INSERT INTO account (name, balance, deleted, create_time) VALUES
+        <foreach collection="list" item="a" separator=",">
+            (#{a.name}, #{a.balance}, 0, CURRENT_TIMESTAMP)
+        </foreach>
+    </insert>
+
+    <update id="updateBalance">
+        UPDATE account SET balance = #{balance} WHERE id = #{id}
+    </update>
+
+    <delete id="deleteAll">
+        DELETE FROM account
+    </delete>
+
+</mapper>

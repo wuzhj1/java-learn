@@ -35,6 +35,11 @@ logs/
 # ---------- Maven / Gradle ----------
 .gradle/
 .mvn/timing.properties
+# 本机生成的运行 classpath 清单（机器相关，不入库）
+cp.txt
+
+# ---------- 实验运行残留 ----------
+*.pid
 
 # ---------- 操作系统 ----------
 .DS_Store
